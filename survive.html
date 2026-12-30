@@ -10,26 +10,153 @@
 .survive{--line:#d5b5ed35}.psychic{--line:#9fc9ff35}.survive .logo{letter-spacing:.06em}.survive main h1{font-family:'Noto Serif KR',Georgia,serif;font-size:clamp(44px,7.2vw,108px);max-width:9em;text-shadow:0 3px 20px #03020c}.psychic main h1{font-weight:950;font-style:italic;letter-spacing:-.075em;text-shadow:0 0 32px #90b7ff4a}.psychic main>img{object-position:center 22%}.survive main>img{object-position:50% 40%}.survive main:after{background:linear-gradient(90deg,#10101de8 0%,#10101d90 48%,transparent 90%),linear-gradient(0deg,#10101d 0%,transparent 74%)}.psychic main:after{background:linear-gradient(90deg,#0c1125e8 0%,#0c112590 42%,transparent 87%),linear-gradient(0deg,#0c1125 0%,transparent 72%)}.survive .primary{border-radius:1px}.psychic .primary{border-radius:34px}.survive .cards,.psychic .cards{grid-template-columns:repeat(4,1fr)}.survive .cards{grid-template-columns:repeat(5,1fr)}.survive .cards img{aspect-ratio:3/4;object-position:center top}.psychic .cards img{aspect-ratio:3/4;object-position:center}.survive .cards button,.psychic .cards button{border:1px solid var(--line);background:#ffffff08;border-radius:4px;overflow:hidden;text-align:left;padding-bottom:14px}.survive .cards b,.survive .cards small,.psychic .cards b,.psychic .cards small{padding:0 10px}.survive .cards figure,.psychic .cards figure{margin:0 0 10px}.survive .chapter img{aspect-ratio:4/3}.psychic #term .calendar{grid-template-columns:repeat(4,1fr)}.schedule-row{display:grid;grid-template-columns:85px 1fr;gap:10px;border-bottom:1px solid var(--line);padding:12px}.schedule-row b{color:var(--a)}.route-options{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}.route-options button{border:1px solid var(--line);padding:16px;text-align:left;background:#ffffff07}.route-options button[aria-pressed=true]{border-color:var(--a);background:#ffffff16}.route-options button b{display:block;font-size:19px}.route-options button small{letter-spacing:0;color:#d4d4e2}.route-detail{min-height:100px}.new-intro-active{animation:newIntroDeadline 4.8s linear forwards}.intro-done{visibility:hidden}@keyframes newIntroDeadline{0%,89%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden;pointer-events:none}}html:has(#opening.intro-done){overflow:auto}
 @media(max-width:960px){.survive .cards,.psychic .cards{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:700px){.survive main h1{font-size:11vw;max-width:100%}.psychic main h1{font-size:16vw}.survive main:after,.psychic main:after{background:linear-gradient(0deg,var(--bg) 2%,#080b1ab0 45%,transparent 89%)}.survive .cards,.psychic .cards{grid-template-columns:repeat(2,1fr)}.psychic #term .calendar{grid-template-columns:repeat(2,1fr)}.route-options{grid-template-columns:1fr}.psychic main>img{object-position:center 20%}}
+html.intro-lock,html.intro-lock body{overflow:hidden!important}html:has(#opening.intro-exit){overflow:visible}
+#opening.intro-v2{position:fixed;inset:0;z-index:2147483646;background:#03050d;color:#f8f5ff;opacity:1;overflow:hidden;isolation:isolate;touch-action:none;transition:opacity .42s ease;animation:none!important}
+#opening.intro-v2.intro-exit{opacity:0;pointer-events:none}
+.intro-v2 .intro-scenes,.intro-v2 .intro-scene,.intro-v2 .intro-art,.intro-v2 .intro-shade,.intro-v2 .intro-grid{position:absolute;inset:0;width:100%;height:100%}
+.intro-v2 .intro-scenes{pointer-events:none}
+.intro-v2 .intro-scene{opacity:0;overflow:hidden;transition:opacity .45s ease}
+.intro-v2 .intro-scene.is-active{opacity:1;z-index:2}
+.intro-v2 .intro-art{object-fit:cover;object-position:50% 38%;filter:brightness(.86);transform:scale(1.1)}
+.intro-v2 .intro-scene.is-active .intro-art{animation:introPicture 3.2s cubic-bezier(.2,.65,.3,1) both}
+.intro-v2 .intro-shade{background:linear-gradient(180deg,#070913df 0%,#06081519 35%,#07091370 56%,#060712fa 96%),radial-gradient(ellipse at center,transparent 18%,#02040b99 100%)}
+.survive .intro-v2 .scene-0 .intro-art,.psychic .intro-v2 .scene-0 .intro-art{filter:brightness(.60) saturate(.82)}
+.intro-v2 .scene-0 .intro-shade{background:radial-gradient(ellipse at center,#0407139c 0%,#0506104a 42%,#05060bcc 100%),linear-gradient(0deg,#080913f5 0%,transparent 55%)}
+.survive .intro-v2 .scene-1 .intro-art{object-position:50% 35%}
+.psychic .intro-v2 .scene-1 .intro-art{object-position:62% 45%}
+.intro-v2 .scene-2 .intro-shade{background:linear-gradient(0deg,#070813f8 0%,#070813ab 33%,#0506124d 80%,#05061297),radial-gradient(ellipse at center,transparent,#02040b66)}
+.intro-v2 .intro-grid{opacity:.14;background-image:linear-gradient(#ffffff22 1px,transparent 1px),linear-gradient(90deg,#ffffff22 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(0deg,transparent,#000 25%,#000 70%,transparent)}
+.intro-v2 .intro-caption{position:absolute;z-index:4;left:5%;right:5%;bottom:clamp(95px,15vh,160px);text-align:center;text-shadow:0 2px 22px #000,0 0 25px #000;display:grid;justify-items:center;gap:15px}
+.intro-v2 .intro-label{font:600 clamp(11px,1.65vw,16px)/1.5 monospace;letter-spacing:.22em;color:var(--a)}
+.intro-v2 .intro-title{font:800 clamp(27px,5vw,66px)/1.22 system-ui,sans-serif;letter-spacing:-.055em;white-space:normal}
+.survive .intro-v2 .scene-2 .intro-title{font-family:Georgia,'Noto Serif KR',serif;font-size:clamp(38px,7.5vw,99px);line-height:1.07;letter-spacing:-.06em}
+.psychic .intro-v2 .scene-2 .intro-title{font-style:italic;font-size:clamp(66px,12vw,165px);line-height:.96;letter-spacing:-.085em}
+.intro-v2 .intro-detail{font-size:clamp(14px,2vw,23px);line-height:1.6;max-width:36em;color:#eeeef7}
+.intro-v2 .intro-scene.is-active .intro-label,.intro-v2 .intro-scene.is-active .intro-title,.intro-v2 .intro-scene.is-active .intro-detail{animation:introReveal .68s cubic-bezier(.2,.8,.2,1) both}
+.intro-v2 .intro-scene.is-active .intro-title{animation-delay:.12s}.intro-v2 .intro-scene.is-active .intro-detail{animation-delay:.25s}
+.intro-v2 .intro-load{position:absolute;inset:0;display:grid;align-content:center;justify-content:center;justify-items:center;text-align:center;gap:16px;z-index:5;background:#070913;transition:opacity .28s,visibility .28s}
+.intro-v2 .intro-load span{font:800 clamp(30px,8vw,70px)/1.1 system-ui;color:var(--a);letter-spacing:.12em}
+.intro-v2 .intro-load small{color:#c7c7d8;letter-spacing:.08em}
+.intro-v2.intro-playing .intro-load{opacity:0;visibility:hidden;pointer-events:none}
+.intro-v2 .intro-chrome{position:absolute;z-index:6;top:max(23px,env(safe-area-inset-top));left:5%;right:5%;display:flex;justify-content:space-between;color:#e6e7f0;font:600 11px/1.5 monospace;letter-spacing:.23em;border-bottom:1px solid #ffffff3b;padding:10px 0 14px}
+.intro-v2 .intro-timeline{position:absolute;z-index:7;bottom:max(18px,env(safe-area-inset-bottom));left:5%;right:5%;height:2px;background:#ffffff38;overflow:hidden}
+.intro-v2 .intro-timeline i{display:block;height:100%;width:100%;background:var(--a);transform:scaleX(0);transform-origin:left center;box-shadow:0 0 12px var(--a)}
+#opening.intro-v2 .intro-skip{position:absolute;z-index:9;right:5%;bottom:max(38px,calc(env(safe-area-inset-bottom) + 24px));border:1px solid #ffffff52;background:#0a0d17bb;color:white;padding:12px 18px;min-height:44px;letter-spacing:.03em;cursor:pointer;font-size:14px}
+.intro-v2 .radar,.intro-v2 .esp{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);width:min(65vw,31vh,270px);aspect-ratio:1}
+.intro-v2 .radar{border:2px solid var(--a);border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 17%,#c3afde55 17.4% 17.8%,transparent 18% 26%);box-shadow:0 0 36px #cf99ff45,inset 0 0 38px #9e7cfa29;overflow:hidden}
+.intro-v2 .radar:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.7%,#d5b5ed77 50%,transparent 50.3%),linear-gradient(0deg,transparent 49.7%,#d5b5ed77 50%,transparent 50.3%)}
+.intro-v2 .radar-sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 40deg,transparent 0deg,#d5b5ed00 270deg,#d5b5ed88 359deg,#f8e2ff 360deg);animation:introSpin 2.5s linear infinite}
+.intro-v2 .signal{position:absolute;width:10px;height:10px;background:#f4daff;border-radius:50%;box-shadow:0 0 14px 5px #c48aff;animation:introSignal 1.15s ease-in-out infinite alternate}
+.intro-v2 .s1{top:23%;left:28%}.intro-v2 .s2{top:24%;right:24%;animation-delay:.2s}.intro-v2 .s3{bottom:26%;left:27%;animation-delay:.4s}.intro-v2 .s4{bottom:22%;right:28%;animation-delay:.6s}
+.intro-v2 .radar-center,.intro-v2 .esp-core{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font:700 12px/1.5 monospace;letter-spacing:.12em;text-align:center;background:#060916bc;padding:7px 10px;color:#e9d6ff;z-index:4;white-space:nowrap}
+.intro-v2 .radar-center b{font-size:10px}
+.intro-v2 .esp .orbit{position:absolute;inset:3%;border:2px solid #8cceff;border-radius:50%;box-shadow:0 0 20px #77c8ff88;animation:introOrbit 2s linear infinite}
+.intro-v2 .esp .o2{inset:10%;border-color:#b59fff;animation-delay:-.65s}.intro-v2 .esp .o3{inset:17%;border-color:#7be9ff;animation-delay:-1.3s}
+.intro-v2 .esp-core{background:none;font-size:clamp(26px,6vw,48px);color:#bcf1ff;text-shadow:0 0 19px #60d8ff}
+.intro-v2 .esp-core small{display:block;font:600 11px/1.5 monospace;letter-spacing:.12em;color:#adccff}
+.intro-v2 .signal-beam{position:absolute;top:0;bottom:0;width:18%;background:linear-gradient(90deg,transparent,#d5b5ed33,#ffffff6a,transparent);transform:translateX(-120%);mix-blend-mode:screen}
+.intro-v2 .scene-1.is-active .signal-beam{animation:introBeam 2.4s ease-out both}
+.intro-v2.intro-paused *{animation-play-state:paused!important}
+@keyframes introPicture{from{transform:scale(1.13) translateY(1%)}to{transform:scale(1.005) translateY(0)}}@keyframes introReveal{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}@keyframes introSpin{to{transform:rotate(360deg)}}@keyframes introSignal{from{opacity:.37;transform:scale(.8)}to{opacity:1;transform:scale(1.2)}}@keyframes introOrbit{0%{transform:rotate(0deg) scaleY(.62)}100%{transform:rotate(360deg) scaleY(.62)}}@keyframes introBeam{from{transform:translateX(-120vw)}to{transform:translateX(120vw)}}
+@media(max-width:600px){.intro-v2 .intro-caption{bottom:max(110px,16vh);gap:12px}.intro-v2 .radar,.intro-v2 .esp{top:34%;width:min(71vw,28vh,250px)}.intro-v2 .scene-1 .intro-art{object-position:50% 30%}.psychic .intro-v2 .scene-2 .intro-art{object-position:73% 27%}.intro-v2 .intro-chrome{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#opening.intro-v2 .intro-scene{transition:none}.intro-v2 .intro-scene .intro-art{transform:none}.intro-v2 .intro-scene .intro-title,.intro-v2 .intro-scene .intro-label,.intro-v2 .intro-scene .intro-detail{opacity:1;transform:none}}
 </style></head><body class="survive">
 <div id="opening"><canvas aria-hidden="true"></canvas><span class="waitIntro">SURVIVAL</span><button>건너뛰기　›</button></div><script>(()=>{
-const id='survive',s=id==='survive',body=document.body,initial=document.querySelector('#opening'),model=initial.cloneNode(true);let active=false;
-function play(manual=false){
- if(active)return;active=true;let el=document.querySelector('#opening')||body.appendChild(model.cloneNode(true)),c=el.querySelector('canvas').getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now(),raf,timer,done=false;
- el.classList.add('new-intro-active');el.querySelector('button').setAttribute('aria-label','입장 연출 건너뛰기');
- function finish(){if(done)return;done=true;cancelAnimationFrame(raf);clearTimeout(timer);removeEventListener('keydown',key);el.classList.add('intro-done');el.style.animation='none';el.style.opacity='0';el.style.pointerEvents='none';setTimeout(()=>{el.remove();active=false},reduce?0:420)}
- function key(e){if(e.key==='Escape')finish()}
- addEventListener('keydown',key);el.querySelector('button').onclick=finish;timer=setTimeout(finish,reduce?700:4300);if(!c)return;
- function frame(now){if(done)return;let t=(now-t0)/1000,p=Math.min(1,t/2.8),q=Math.min(1,Math.max(0,(t-2.5)/.9)),w=el.clientWidth,h=el.clientHeight,d=Math.min(devicePixelRatio,1.3),u=Math.min(w/420,h/560,1.7),a=w/u/2,b=h/u/2; if(el.querySelector('canvas').width!==Math.floor(w*d)||el.querySelector('canvas').height!==Math.floor(h*d)){el.querySelector('canvas').width=w*d;el.querySelector('canvas').height=h*d}
- c.setTransform(d*u,0,0,d*u,w*d/2,h*d/2);c.globalAlpha=1;c.fillStyle=s?'#090912':'#070e24';c.fillRect(-a,-b,a*2,b*2);let glow=c.createRadialGradient(0,0,0,0,0,Math.max(a,b));glow.addColorStop(0,s?'#562b6844':'#5441b94d');glow.addColorStop(1,'transparent');c.fillStyle=glow;c.fillRect(-a,-b,a*2,b*2);
- let ink=s?'#d8b7ee':'#a1deff';c.fillStyle=c.strokeStyle=ink;c.lineWidth=1;c.textAlign='center';let text=(v,y,z=14,f='monospace')=>{c.font=z+'px '+f;c.fillText(v,0,y)},line=(x,y,z,k)=>{c.beginPath();c.moveTo(x,y);c.lineTo(z,k);c.stroke()},ring=(r,start,end)=>{c.beginPath();c.arc(0,0,r,start,end);c.stroke()};
- c.globalAlpha=.10;for(let i=-a;i<a;i+=27)line(i,-b,i,b);for(let i=-b;i<b;i+=27)line(-a,i,a,i);c.globalAlpha=1;
- if(s){c.save();c.globalAlpha=.8*(1-q);for(let i=0;i<4;i++){let th=Math.PI/4+i*Math.PI/2,x=Math.cos(th)*97,y=Math.sin(th)*97;c.beginPath();c.arc(x,y,14,0,Math.PI*2);c.stroke();c.fillRect(x-2,y-2,4,4);line(0,0,x,y);c.font='9px monospace';c.fillText(['MIL','NIS','PSY','CULT'][i],x,y+27)}ring(125,0,Math.PI*2*p);c.globalAlpha=.4;ring(113,0,Math.PI*2);c.globalAlpha=1-q;line(-135,-122+p*244,135,-122+p*244);text('SEOUL / SIGNAL MAP',-161,12);text('생존 거점 신호 탐색 중',163,15,'system-ui');c.restore()}
- else {c.save();c.globalAlpha=1-q;for(let i=0;i<3;i++){c.save();c.rotate(t*(i%2?-.8:.6)+i*Math.PI/3);c.scale(1,.66);ring(115-i*14,0,Math.PI*2*p);c.restore()}c.shadowBlur=18;c.shadowColor='#8bd8ff';for(let i=0;i<3;i++){let a=t*1.3+i*2.094;c.beginPath();c.arc(85*Math.cos(a),60*Math.sin(a),3,0,Math.PI*2);c.fill()}c.shadowBlur=0;text('ESP',9,36,'monospace');text('PRIVATE CHANNEL / 03',-162);text('비인가 에너지 반응 감지',165,15,'system-ui');c.restore()}
- for(let i=0;i<85;i++){let x=(Math.sin(i*12.7)*.5+.5)*2*a-a,y=((Math.sin(i*9.3)*.5+.5+t*.016*(i%4+1))%1)*2*b-b;c.globalAlpha=.15+(i%5)*.065;c.fillRect(x,y,1.5,1.5)}
- c.globalAlpha=q;text(s?'SURVIVAL':'PSYCHIC',12,s?42:52,'bold system-ui');text(s?'선택은 당신에게':'서현대학교 · 27학번',45,15,'system-ui');c.globalAlpha=.23;line(-105,190,105,190);c.globalAlpha=1;line(-105,190,-105+210*Math.min(1,t/4.1),190);if(t>=4.3)finish();else raf=requestAnimationFrame(frame)}
- if(reduce){el.querySelector('canvas').style.display='none';return}raf=requestAnimationFrame(frame)
+'use strict';
+const id='survive',survive=id==='survive',initial=document.getElementById('opening');
+const design=survive?{
+  labels:['SEOUL / EMERGENCY NETWORK','FOUR SURVIVING FACTIONS','SURVIVAL & RECONSTRUCTION'],
+  titles:['도시의 신호를 탐색합니다','네 개의 세력, 하나의 폐허','살아남거나,\n지배하거나'],
+  details:['긴급 통신망 복구 중','군대 · 국가정보원 · 학생연합 · 신인류','당신의 선택이 새로운 질서를 만든다.'],
+  assets:['sruin','shero','sroad'], short:'SURVIVAL'
+}:{
+  labels:['SEOUL / 2027.02.19','ESP / PRIVATE CHANNEL','SEOHYEON UNIVERSITY / 27'],
+  titles:['서현대학교 신입생 OT','비인가 에너지 반응 감지','PSYCHIC'],
+  details:['평범한 일상이 시작됩니다.','세 개의 팔찌가 동시에 진동했다.','세상에 단 한 명뿐인 염동력자.'],
+  assets:['pcampus','pCG5','phero'],short:'PSYCHIC'
+};
+const motif=survive?
+  '<div class="radar"><div class="radar-sweep"></div><i class="signal s1"></i><i class="signal s2"></i><i class="signal s3"></i><i class="signal s4"></i><div class="radar-center">SEOUL<br><b>4 SIGNALS</b></div></div>':
+  '<div class="esp"><div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div><div class="esp-core">ESP<small>03 ONLINE</small></div></div>';
+const markup='<div class="intro-scenes" aria-hidden="true">'+design.assets.map((a,i)=>
+  '<div class="intro-scene scene-'+i+'"><img class="intro-art" alt=""><div class="intro-shade"></div><div class="intro-grid"></div>'+(i===0?motif:i===1?'<div class="signal-beam"></div>':'')+
+  '<div class="intro-caption"><div class="intro-label">'+design.labels[i]+'</div><div class="intro-title">'+design.titles[i].replace(/\n/g,'<br>')+'</div><div class="intro-detail">'+design.details[i]+'</div></div></div>'
+).join('')+'</div><div class="intro-load"><span>'+design.short+'</span><small>세계관 불러오는 중</small></div><div class="intro-chrome"><span>'+design.short+'</span><span>PROLOGUE</span></div><div class="intro-timeline" aria-hidden="true"><i></i></div><button class="intro-skip" type="button" aria-label="입장 연출 건너뛰기">건너뛰기　›</button>';
+let current=null,loaded=false,started=false;
+function mount(){
+ let el=document.getElementById('opening');
+ if(!el){el=document.createElement('div');el.id='opening';document.body.prepend(el)}
+ el.className='intro-v2';el.setAttribute('role','region');el.setAttribute('aria-label','작품 입장 연출');el.innerHTML=markup;document.documentElement.classList.add('intro-lock');
+ return el;
 }
-document.addEventListener('click',e=>{if(e.target.closest('#replayIntro'))play(true)});play();addEventListener('pageshow',e=>{if(e.persisted)play()})
+function prepare(manual=false){
+ if(current)return;
+ const el=mount(),imgs=[...el.querySelectorAll('.intro-art')],bar=el.querySelector('.intro-timeline i');
+ const durations=[2500,2800,2800],total=durations.reduce((a,b)=>a+b,0);
+ let elapsed=0,stageElapsed=0,stage=-1,previous=null,raf=0,frameCount=0,done=false,ready=false,beginPending=false;
+ const ctrl={finish,visible};current=ctrl;
+ function finish(){
+   if(done)return;done=true;cancelAnimationFrame(raf);el.classList.add('intro-exit');el.setAttribute('aria-hidden','true');
+   document.removeEventListener('visibilitychange',visible);document.removeEventListener('keydown',key);
+   setTimeout(()=>{el.remove();document.documentElement.classList.remove('intro-lock');if(current===ctrl)current=null},420)
+ }
+ function key(e){if(e.key==='Escape')finish()}
+ function next(){
+   stage++;stageElapsed=0;previous=null;el.dataset.stage=String(stage+1);
+   el.querySelectorAll('.intro-scene').forEach((n,i)=>n.classList.toggle('is-active',i===stage))
+ }
+ function begin(){
+   beginPending=false;if(done||!ready||document.hidden||stage>=0)return;
+   el.classList.add('intro-playing');next();el.dataset.playing='true';raf=requestAnimationFrame(tick)
+ }
+ function requestBegin(){
+   if(done||!ready||document.hidden||stage>=0||beginPending)return;
+   beginPending=true;
+   requestAnimationFrame(()=>requestAnimationFrame(begin))
+ }
+ function tick(now){
+   if(done||document.hidden)return;
+   if(previous!==null){
+     const dt=Math.min(Math.max(now-previous,0),120);
+     elapsed+=dt;stageElapsed+=dt;
+   }
+   previous=now;frameCount++;
+   bar.style.transform='scaleX('+Math.min(1,elapsed/total)+')';
+   if(stageElapsed>=durations[stage]){
+     if(stage===durations.length-1){finish();return}
+     next();
+   }
+   raf=requestAnimationFrame(tick)
+ }
+ function visible(){
+   if(done)return;cancelAnimationFrame(raf);previous=null;
+   el.classList.toggle('intro-paused',document.hidden);
+   if(document.hidden)return;
+   if(stage<0){requestBegin()}else raf=requestAnimationFrame(tick)
+ }
+ el.querySelector('.intro-skip').addEventListener('click',finish);
+ document.addEventListener('keydown',key);document.addEventListener('visibilitychange',visible);
+ el.classList.toggle('intro-paused',document.hidden);
+ let sources=typeof files==='object'?files:{};
+ const decodes=imgs.map((img,i)=>{
+   img.src=sources[design.assets[i]]||document.querySelector('main>img')?.src||'';
+   if('decode' in img)return img.decode().catch(()=>{});
+   return Promise.resolve();
+ });
+ Promise.all(decodes).then(()=>{if(done)return;ready=true;requestBegin()});
+ // If an image decoder stalls, retain a visible, animated text/radar sequence.
+ setTimeout(()=>{if(done||ready)return;ready=true;requestBegin()},1800);
+}
+function onLoad(){if(loaded)return;loaded=true;if(!started){started=true;prepare()}}
+if(initial){
+ initial.classList.add('intro-v2');initial.innerHTML='<div class="intro-load"><span>'+design.short+'</span><small>세계관 불러오는 중</small></div><button class="intro-skip" type="button" aria-label="입장 연출 건너뛰기">건너뛰기　›</button>';
+ document.documentElement.classList.add('intro-lock');
+ initial.querySelector('button').onclick=()=>{started=true;initial.remove();document.documentElement.classList.remove('intro-lock')};
+}
+if(document.readyState==='complete')onLoad();
+else addEventListener('load',onLoad,{once:true});
+addEventListener('pageshow',e=>{if(e.persisted&&!current){started=true;prepare()}});
+document.addEventListener('click',e=>{if(e.target.closest('#replayIntro')){started=true;prepare(true)}});
 })()
 </script>
 <header><a href="#top" class="logo">SURVIVAL</a><nav aria-label="섹션"></nav><button id="music" aria-label="음악 켜기">♫ OFF</button><button id="menu" aria-label="메뉴 열기">☰</button></header>

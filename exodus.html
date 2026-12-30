@@ -5,6 +5,8 @@
 .scene .enlarge{background:none;position:relative;border:0;padding:0;cursor:zoom-in;width:100%;display:block}.scene .enlarge:after{content:'＋';position:absolute;bottom:0;right:0;background:#060917aa;color:white;padding:6px 16px}.scene .enlarge img{aspect-ratio:750/494;object-fit:contain;display:block}.eve .cards img,.eve .gall img{aspect-ratio:4/3;object-position:center 32%}.eve .chapter img{object-position:50% 26%}.eve main>img{object-position:center 28%}.eve .profile img{height:auto;object-fit:contain}.exodus .cards img{object-position:50% 12%}
 
 #opening{z-index:2147483646;isolation:isolate}#opening canvas{position:absolute;inset:0;pointer-events:none}#opening button{color:#fff;background:#08091288;bottom:max(20px,env(safe-area-inset-bottom));border:1px solid #ffffff33}#replayIntro{display:block;margin:16px 0 0;padding:7px 0;color:#fff;border:0;background:none;text-shadow:0 1px 5px #000;font-size:14px}#replayIntro:hover{color:var(--a)}.waitIntro{position:absolute;inset:0;display:grid;place-items:center;color:var(--a);letter-spacing:.35em;z-index:-1}
+
+@keyframes introDeadline{0%,87%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden;pointer-events:none}} .exodus #opening.intro-timed{animation:introDeadline 4.3s linear forwards!important}
 </style></head><body class="exodus">
 <div id="opening"><canvas aria-hidden="true"></canvas><span class="waitIntro">EXODUS</span><button>건너뛰기　›</button></div><script>(()=>{
 const k='exodus', [ink,bg,label,first,last]={
@@ -22,17 +24,18 @@ if(active)return;
 const el=document.getElementById('opening')||document.body.appendChild(model.cloneNode(true)),canvas=el.firstElementChild,c=canvas.getContext('2d');
 if(!c){el.remove();return}
 active=true;
+if(k==='exodus'){el.classList.add('intro-timed');el.addEventListener('animationend',finish,{once:true})}
 const reduced=!manual&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pi=Math.PI,T=2*pi,{sin,cos}=Math;
 const clamp=v=>Math.min(1,Math.max(0,v)),ease=v=>.5-.5*cos(pi*clamp(v));
 let W,H,S,D,previous,elapsed=0,done=false,raf,deadline;
-function size(){W=el.clientWidth;H=el.clientHeight;D=Math.min(devicePixelRatio,1.7);S=Math.min(W/392,H/490,1.6);canvas.width=W*D;canvas.height=H*D}
+function size(){W=el.clientWidth;H=el.clientHeight;D=Math.min(devicePixelRatio,k==='exodus'?1:1.7);S=Math.min(W/392,H/490,1.6);canvas.width=W*D;canvas.height=H*D}
 const line=(x,y,u,v)=>{c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()},ring=(r,a=0,b=T)=>{c.beginPath();c.arc(0,0,r,a,b);c.stroke()},type=(v,y,s=12,font='monospace')=>{c.font=s+'px '+font;c.fillText(v,0,y)},color=v=>c.fillStyle=c.strokeStyle=v;
-let seed=203;const rnd=()=>((seed=seed*16807%2147483647)/2147483647),stars=Array.from({length:270},()=>[rnd(),rnd(),rnd()]);
+let seed=203;const rnd=()=>((seed=seed*16807%2147483647)/2147483647),stars=Array.from({length:k==='exodus'?84:270},()=>[rnd(),rnd(),rnd()]);
 function frame(now){
 if(done)return;
 if(document.hidden){previous=undefined;return}
-if(!W||!H){size();raf=setTimeout(()=>frame(performance.now()),33);return}
+if(!W||!H){size();raf=setTimeout(()=>frame(performance.now()),k==='exodus'?65:33);return}
 if(previous!==undefined)elapsed+=Math.max(0,now-previous);
 previous=now;
 const t=reduced?3.12:elapsed/1000,p=ease(t/2.45),q=ease((t-2.45)/.6),a=W/S/2,b=H/S/2,red=k==='aegis'&&t>2.45,tint=red?'#ff475a':ink;
@@ -72,14 +75,14 @@ c.lineWidth=2;for(let i of [-1,1]){line(0,-57,i*49,-39);line(i*49,-39,i*39,26);l
 type(red?'!':'01',13,36);if(!red)line(-115,p*184-92,115,p*184-92);else {c.globalAlpha=.4+.3*sin(t*16);ring(110+28*q)}
 }
 c.restore();color(tint);c.globalAlpha=.85;type(label,-176,12);c.globalAlpha=1;type(t<2.45?first:last,154,15,'system-ui');c.globalAlpha=.25;line(-107,175,107,175);c.globalAlpha=1;line(-107,175,-107+214*p,175);
-if(elapsed>=(reduced?1650:3650))finish();else raf=setTimeout(()=>frame(performance.now()),33)
+if(elapsed>=(reduced?1650:3650))finish();else raf=setTimeout(()=>frame(performance.now()),k==='exodus'?65:33)
 }
 function key(e){if(e.key==='Escape')finish()}
-function visibility(){clearTimeout(raf);clearTimeout(deadline);previous=undefined;if(!document.hidden&&!done){size();deadline=setTimeout(finish,Math.max(0,(reduced?1700:3700)-elapsed));frame(performance.now())}}
+function visibility(){clearTimeout(raf);clearTimeout(deadline);previous=undefined;if(k==='exodus')el.style.animationPlayState=document.hidden?'paused':'running';if(!document.hidden&&!done){size();deadline=setTimeout(finish,Math.max(0,(reduced?1700:3700)-elapsed));frame(performance.now())}}
 function finish(){
 if(done)return;done=true;clearTimeout(raf);clearTimeout(deadline);
 removeEventListener('resize',size);removeEventListener('keydown',key);document.removeEventListener('visibilitychange',visibility);
-el.style.opacity='0';el.style.pointerEvents='none';
+el.classList.remove('intro-timed');el.style.opacity='0';el.style.pointerEvents='none';
 setTimeout(()=>{el.remove();active=false},reduced?0:570)
 }
 addEventListener('resize',size);addEventListener('keydown',key);document.addEventListener('visibilitychange',visibility);el.lastElementChild.onclick=finish;
@@ -131,7 +134,7 @@ $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(draft.value
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 let cv=$('main canvas'),ctx=cv.getContext('2d'),points=Array.from({length:ex?210:78},()=>[Math.random(),Math.random(),Math.random()]),visible=true
 new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(cv)
-function draw(t){requestAnimationFrame(draw);if(!visible)return;let w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+function draw(t){requestAnimationFrame(draw);if(!visible||document.getElementById('opening'))return;let w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
 ctx.clearRect(0,0,w,h);ctx.fillStyle=ctx.strokeStyle=W.color
 for(let [x,y,z] of points){ctx.globalAlpha=.15+.53*z;let u=w*x+Math.sin(t/2600+y*10)*14,v=(h*y+(ne?1:-1)*t*(ne?.35:.018)*z%h+h)%h
 if(ne){ctx.beginPath();ctx.moveTo(u,v);ctx.lineTo(u-5,v+18);ctx.stroke()}else if(ex)ctx.fillRect(x*w,y*h,z*2,z*2);else{ctx.beginPath();ctx.ellipse(u,v,ev?z*5:z*2,z*2,t/1500+x*5,0,Math.PI*2);ctx.fill()}}}requestAnimationFrame(draw)}

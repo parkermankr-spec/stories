@@ -25,15 +25,15 @@ active=true;
 const reduced=!manual&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pi=Math.PI,T=2*pi,{sin,cos}=Math;
 const clamp=v=>Math.min(1,Math.max(0,v)),ease=v=>.5-.5*cos(pi*clamp(v));
-let W,H,S,D,previous,elapsed=0,done=false,raf;
+let W,H,S,D,previous,elapsed=0,done=false,raf,deadline;
 function size(){W=el.clientWidth;H=el.clientHeight;D=Math.min(devicePixelRatio,1.7);S=Math.min(W/392,H/490,1.6);canvas.width=W*D;canvas.height=H*D}
 const line=(x,y,u,v)=>{c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()},ring=(r,a=0,b=T)=>{c.beginPath();c.arc(0,0,r,a,b);c.stroke()},type=(v,y,s=12,font='monospace')=>{c.font=s+'px '+font;c.fillText(v,0,y)},color=v=>c.fillStyle=c.strokeStyle=v;
 let seed=203;const rnd=()=>((seed=seed*16807%2147483647)/2147483647),stars=Array.from({length:270},()=>[rnd(),rnd(),rnd()]);
 function frame(now){
 if(done)return;
 if(document.hidden){previous=undefined;return}
-if(!W||!H){size();raf=requestAnimationFrame(frame);return}
-if(previous!==undefined)elapsed+=Math.min(85,Math.max(0,now-previous));
+if(!W||!H){size();raf=setTimeout(()=>frame(performance.now()),33);return}
+if(previous!==undefined)elapsed+=Math.max(0,now-previous);
 previous=now;
 const t=reduced?3.12:elapsed/1000,p=ease(t/2.45),q=ease((t-2.45)/.6),a=W/S/2,b=H/S/2,red=k==='aegis'&&t>2.45,tint=red?'#ff475a':ink;
 c.setTransform(D*S,0,0,D*S,W*D/2,H*D/2);c.globalAlpha=1;color(bg);c.fillRect(-a,-b,2*a,2*b);
@@ -72,12 +72,12 @@ c.lineWidth=2;for(let i of [-1,1]){line(0,-57,i*49,-39);line(i*49,-39,i*39,26);l
 type(red?'!':'01',13,36);if(!red)line(-115,p*184-92,115,p*184-92);else {c.globalAlpha=.4+.3*sin(t*16);ring(110+28*q)}
 }
 c.restore();color(tint);c.globalAlpha=.85;type(label,-176,12);c.globalAlpha=1;type(t<2.45?first:last,154,15,'system-ui');c.globalAlpha=.25;line(-107,175,107,175);c.globalAlpha=1;line(-107,175,-107+214*p,175);
-if(elapsed>=(reduced?1650:3650))finish();else raf=requestAnimationFrame(frame)
+if(elapsed>=(reduced?1650:3650))finish();else raf=setTimeout(()=>frame(performance.now()),33)
 }
 function key(e){if(e.key==='Escape')finish()}
-function visibility(){cancelAnimationFrame(raf);previous=undefined;if(!document.hidden&&!done){size();raf=requestAnimationFrame(frame)}}
+function visibility(){clearTimeout(raf);clearTimeout(deadline);previous=undefined;if(!document.hidden&&!done){size();deadline=setTimeout(finish,Math.max(0,(reduced?1700:3700)-elapsed));frame(performance.now())}}
 function finish(){
-if(done)return;done=true;cancelAnimationFrame(raf);
+if(done)return;done=true;clearTimeout(raf);clearTimeout(deadline);
 removeEventListener('resize',size);removeEventListener('keydown',key);document.removeEventListener('visibilitychange',visibility);
 el.style.opacity='0';el.style.pointerEvents='none';
 setTimeout(()=>{el.remove();active=false},reduced?0:570)
